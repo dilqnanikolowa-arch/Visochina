@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Упражнение: Височини в триъгълник</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .correct { border-color: #10B981; background-color: #ECFDF5; }
+        .incorrect { border-color: #EF4444; background-color: #FEF2F2; }
+        .height-line { stroke: #EF4444; stroke-width: 2; stroke-dasharray: 4; }
+        .base-line { stroke: #1E40AF; stroke-width: 3; }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen p-4 md:p-8 font-sans text-slate-800">
+    <div class="max-w-4xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+        <!-- Header -->
+        <div class="bg-emerald-600 p-8 text-white text-center">
+            <h1 class="text-3xl font-bold mb-2">Височини в триъгълник</h1>
+            <p class="opacity-90 italic">Математика за 5. клас - Интерактивен лист</p>
+        </div>
+
+        <!-- Student Name -->
+        <div class="p-6 bg-emerald-50 border-b border-emerald-100 flex flex-col md:flex-row gap-4 items-center">
+            <label for="student-name" class="font-bold text-emerald-800">Име на ученика:</label>
+            <input type="text" id="student-name" placeholder="Въведете име..." 
+                   class="flex-grow p-2 border-2 border-emerald-200 rounded-lg focus:outline-none focus:border-emerald-500 bg-white">
+        </div>
+
+        <div id="quiz-content" class="p-8 space-y-10">
+            
+            <!-- Question 1 -->
+            <div class="space-y-4">
+                <div class="flex gap-4">
+                    <span class="bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold">1</span>
+                    <p class="text-lg font-medium">Перпендикулярът, спуснат от връх на триъгълника към срещулежащата му страна, се нарича ...</p>
+                </div>
+                <div class="ml-12">
+                    <input type="text" id="ans-1" placeholder="Вашият отговор..." class="border-2 border-slate-200 rounded-lg px-4 py-2 w-64 focus:outline-none focus:border-emerald-400 transition">
+                    <span id="feedback-1" class="hidden font-bold ml-2"></span>
+                </div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="space-y-4">
+                <div class="flex gap-4">
+                    <span class="bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold">2</span>
+                    <p class="text-lg font-medium">С коя малка латинска буква обикновено се отбелязва височината в математиката?</p>
+                </div>
+                <div class="ml-12">
+                    <input type="text" id="ans-2" placeholder="Буква..." class="border-2 border-slate-200 rounded-lg px-4 py-2 w-32 focus:outline-none focus:border-emerald-400 transition">
+                    <span id="feedback-2" class="hidden font-bold ml-2"></span>
+                </div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="space-y-4">
+                <div class="flex gap-4">
+                    <span class="bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold">3</span>
+                    <p class="text-lg font-medium">Колко височини има всеки триъгълник?</p>
+                </div>
+                <div class="ml-12">
+                    <input type="text" id="ans-3" placeholder="Число..." class="border-2 border-slate-200 rounded-lg px-4 py-2 w-32 focus:outline-none focus:border-emerald-400 transition">
+                    <span id="feedback-3" class="hidden font-bold ml-2"></span>
+                </div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="space-y-4">
+                <div class="flex gap-4">
+                    <span class="bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold">4</span>
+                    <p class="text-lg font-medium">В правоъгълния триъгълник две от височините съвпадат с неговите ...</p>
+                </div>
+                <div class="ml-12 py-4">
+                    <svg width="150" height="100" viewBox="0 0 150 100">
+                        <path d="M 30 20 L 30 80 L 130 80 Z" fill="none" stroke="#000" stroke-width="2"/>
+                        <rect x="30" y="70" width="10" height="10" fill="#f0fdf4" stroke="#10b981"/>
+                    </svg>
+                </div>
+                <div class="ml-12">
+                    <input type="text" id="ans-4" placeholder="Вашият отговор..." class="border-2 border-slate-200 rounded-lg px-4 py-2 w-64 focus:outline-none focus:border-emerald-400 transition">
+                    <span id="feedback-4" class="hidden font-bold ml-2"></span>
+                </div>
+            </div>
+
+            <!-- Question 5 (REPLACED) -->
+            <div class="space-y-4">
+                <div class="flex gap-4">
+                    <span class="bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold">5</span>
+                    <p class="text-lg font-medium">Всеки връх на триъгълника е начало на точно ... височина.</p>
+                </div>
+                <div class="ml-12">
+                    <input type="text" id="ans-5" placeholder="Число..." class="border-2 border-slate-200 rounded-lg px-4 py-2 w-48 focus:outline-none focus:border-emerald-400 transition">
+                    <span id="feedback-5" class="hidden font-bold ml-2"></span>
+                </div>
+            </div>
+
+            <!-- Question 6 -->
+            <div class="space-y-4">
+                <div class="flex gap-4">
+                    <span class="bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold">6</span>
+                    <p class="text-lg font-medium">За да начертаем точно височина, използваме чертожен инструмент, наречен ...</p>
+                </div>
+                <div class="ml-12">
+                    <input type="text" id="ans-6" placeholder="Вашият отговор..." class="border-2 border-slate-200 rounded-lg px-4 py-2 w-64 focus:outline-none focus:border-emerald-400 transition">
+                    <span id="feedback-6" class="hidden font-bold ml-2"></span>
+                </div>
+            </div>
+
+            <!-- Question 7 -->
+            <div class="space-y-4">
+                <div class="flex gap-4">
+                    <span class="bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold">7</span>
+                    <p class="text-lg font-medium">В тъпоъгълния триъгълник две от височините лежат ... от триъгълника.</p>
+                </div>
+                <div class="ml-12 py-4 flex items-center gap-8">
+                    <svg width="200" height="100" viewBox="0 0 200 100">
+                        <path d="M 150 20 L 70 80 L 180 80 Z" fill="none" stroke="#000" stroke-width="2"/>
+                        <line x1="150" y1="20" x2="150" y2="80" class="height-line" />
+                        <line x1="150" y1="80" x2="180" y2="80" stroke="#ccc" stroke-dasharray="2" />
+                    </svg>
+                    <p class="italic text-sm text-slate-500">(лежи на продължението на страната)</p>
+                </div>
+                <div class="ml-12">
+                    <input type="text" id="ans-7" placeholder="вън / вътре" class="border-2 border-slate-200 rounded-lg px-4 py-2 w-48 focus:outline-none focus:border-emerald-400 transition">
+                    <span id="feedback-7" class="hidden font-bold ml-2"></span>
+                </div>
+            </div>
+
+            <!-- Question 8 -->
+            <div class="space-y-4">
+                <div class="flex gap-4">
+                    <span class="bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold">8</span>
+                    <p class="text-lg font-medium">Ако височината към страната <i>a</i> е 5 cm, как записваме това означение математически?</p>
+                </div>
+                <div class="ml-12">
+                    <input type="text" id="ans-8" placeholder="Пример: ha = 5" class="border-2 border-slate-200 rounded-lg px-4 py-2 w-48 focus:outline-none focus:border-emerald-400 transition">
+                    <span id="feedback-8" class="hidden font-bold ml-2"></span>
+                </div>
+            </div>
+
+            <!-- Question 9 (REPLACED) -->
+            <div class="space-y-4">
+                <div class="flex gap-4">
+                    <span class="bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold">9</span>
+                    <p class="text-lg font-medium">В остроъгълен триъгълник и трите височини се намират ... от него.</p>
+                </div>
+                <div class="ml-12">
+                    <input type="text" id="ans-9" placeholder="вън / вътре" class="border-2 border-slate-200 rounded-lg px-4 py-2 w-64 focus:outline-none focus:border-emerald-400 transition">
+                    <span id="feedback-9" class="hidden font-bold ml-2"></span>
+                </div>
+            </div>
+
+            <!-- Question 10 (REPLACED) -->
+            <div class="space-y-4">
+                <div class="flex gap-4">
+                    <span class="bg-emerald-600 text-white w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 font-bold">10</span>
+                    <p class="text-lg font-medium">Височината към страната <i>b</i> се бележи с: </p>
+                </div>
+                <div class="ml-12">
+                    <input type="text" id="ans-10" placeholder="Означение..." class="border-2 border-slate-200 rounded-lg px-4 py-2 w-48 focus:outline-none focus:border-emerald-400 transition">
+                    <span id="feedback-10" class="hidden font-bold ml-2"></span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="p-8 bg-slate-100 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div id="score-text" class="text-xl font-bold text-slate-700">Прогрес: 0 / 10</div>
+            <div class="flex gap-4">
+                <button onclick="checkQuiz()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-3 rounded-xl font-bold transition transform active:scale-95 shadow-md">
+                    Провери отговорите
+                </button>
+                <button onclick="window.print()" class="bg-white border-2 border-emerald-600 text-emerald-600 px-6 py-3 rounded-xl font-bold hover:bg-emerald-50 transition">
+                    Запази като PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const quizAnswers = {
+            1: ["височина"],
+            2: ["h"],
+            3: ["3", "три"],
+            4: ["катети", "катетите"],
+            5: ["1", "една", "един"],
+            6: ["триъгълник", "чертожен триъгълник"],
+            7: ["вън", "отвън"],
+            8: ["ha=5", "ha = 5", "h_a=5"],
+            9: ["вътре"],
+            10: ["hb", "h_b"]
+        };
+
+        function checkQuiz() {
+            const name = document.getElementById('student-name').value.trim();
+            if (!name) {
+                alert("Моля, първо въведете Вашето име!");
+                document.getElementById('student-name').focus();
+                return;
+            }
+
+            let score = 0;
+            for (let i = 1; i <= 10; i++) {
+                const input = document.getElementById(`ans-${i}`);
+                const feedback = document.getElementById(`feedback-${i}`);
+                if (!input) continue;
+
+                const val = input.value.trim().toLowerCase().replace(/\s/g, '');
+                
+                const isCorrect = quizAnswers[i].some(a => {
+                    const cleanA = a.toLowerCase().replace(/\s/g, '');
+                    return val === cleanA;
+                });
+                
+                if (isCorrect) {
+                    input.className = "border-2 correct rounded-lg px-4 py-2 w-full md:w-64 focus:outline-none";
+                    feedback.textContent = "✓ Вярно!";
+                    feedback.className = "text-emerald-600 font-bold ml-2";
+                    score++;
+                } else if (val === "") {
+                    input.className = "border-2 border-slate-200 rounded-lg px-4 py-2 w-full md:w-64 focus:outline-none";
+                    feedback.className = "hidden";
+                } else {
+                    input.className = "border-2 incorrect rounded-lg px-4 py-2 w-full md:w-64 focus:outline-none";
+                    feedback.textContent = "✕ Пробвай пак";
+                    feedback.className = "text-red-600 font-bold ml-2";
+                }
+                feedback.classList.remove('hidden');
+            }
+
+            document.getElementById('score-text').textContent = `Прогрес: ${score} / 10`;
+            if (score === 10) {
+                alert(`Отлично, ${name}! Вече познаваш височините в триъгълника!`);
+            }
+        }
+    </script>
+</body>
+</html>
